@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arya Pamukluhur Prabawa • No. Urut 02 | IT Club SMKN 1 Garut</title>
+
+    <style>
+        /* ==========================================================================
+       1. DESIGN TOKENS & COLOR PALETTE (MINIMALIST LIGHT & DARK THEME)
+       ========================================================================== */
+        :root {
+            --bg-page: #F8FAFC;
+            --bg-surface: #FFFFFF;
+            --bg-surface-subtle: #F1F5F9;
+            --bg-sidebar: rgba(255, 255, 255, 0.78);
+            --bg-mobile-bar: rgba(255, 255, 255, 0.85);
+            --border-color: #E2E8F0;
+            --border-strong: #CBD5E1;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #64748B;
+            --accent: #2563EB;
+            --accent-hover: #1D4ED8;
+            --accent-soft: #EFF6FF;
+            --accent-border: #BFDBFE;
+            --dot-color: #CBD5E1;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.06);
+            --shadow-lg: 0 20px 40px -8px rgba(15, 23, 42, 0.14);
+            --sidebar-width: 260px;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-full: 9999px;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+            --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #0B1120;
+            --bg-surface: #111827;
+            --bg-surface-subtle: #1E293B;
+            --bg-sidebar: rgba(15, 23, 42, 0.78);
+            --bg-mobile-bar: rgba(15, 23, 42, 0.85);
+            --border-color: #1E293B;
+            --border-strong: #334155;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+            --accent: #3B82F6;
+            --accent-hover: #60A5FA;
+            --accent-soft: rgba(37, 99, 235, 0.15);
+            --accent-border: rgba(59, 130, 246, 0.34);
+            --dot-color: #1E293B;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.55);
+        }
+
+        /* ==========================================================================
+       2. BASE STYLES & SUBTLE DOT GRID CANVAS
+       ========================================================================== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-family: var(--font-sans);
+            color: var(--text-primary);
+            background-color: var(--bg-page);
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--bg-page);
+            /* Subtle minimalist dot grid pattern */
+            background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+            background-size: 22px 22px;
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        /* Soft ambient circle behind left edge to highlight frosted-glass sidebar blur */
+        .ambient-glow {
+            position: fixed;
+            top: -60px;
+            left: 115px;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.13) 0%, rgba(37, 99, 235, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        textarea {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        /* ==========================================================================
+       3. FIXED LEFT SIDEBAR (FROSTED GLASS BLUR + MENU ICONS)
+       ========================================================================== */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: var(--bg-sidebar);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px 16px;
+            z-index: 50;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color var(--transition), border-color var(--transition);
+        }
+
+        .sidebar-top {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        /* Top Brand Area */
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 4px 6px;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-md);
+            background: var(--accent);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .brand-info {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .brand-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 4px;
+            width: fit-content;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--accent-border);
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 0 4px;
+        }
+
+        .nav-group-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            padding: 0 12px;
+            margin-bottom: 8px;
+        }
+
+        /* Navigation Links */
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 12px;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            border: 1px solid transparent;
+            transition: all var(--transition);
+        }
+
+        .nav-item-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .nav-item svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            color: var(--text-muted);
+            transition: color var(--transition);
+        }
+
+        .nav-step {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            opacity: 0.8;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-surface-subtle);
+            color: var(--text-primary);
+        }
+
+        .nav-item:hover svg {
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 600;
+            border-color: var(--accent-border);
+        }
+
+        .nav-item.active svg,
+        .nav-item.active .nav-step {
+            color: var(--accent);
+            opacity: 1;
+        }
+
+        /* Bottom Utility Controls */
+        .sidebar-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .utility-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+        }
+
+        .utility-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .utility-btn-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .utility-btn svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        /* Mobile Header & Drawer Backdrop */
+        .mobile-header {
+            display: none;
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 62px;
+            padding: 0 16px;
+            background: var(--bg-mobile-bar);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            align-items: center;
+            justify-content: space-between;
+            z-index: 40;
+        }
+
+        .mobile-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mobile-brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: var(--accent);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-hamburger {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 45;
+        }
+
+        .sidebar-backdrop.open {
+            display: block;
+        }
+
+        /* ==========================================================================
+       4. MAIN VIEWPORT & SPA PAGE VIEW SWITCHING
+       ========================================================================== */
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-container {
+            width: 100%;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 40px 32px 32px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Only the active page is displayed at any time */
+        .page-view {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .page-view.active {
+            display: flex;
+            animation: pageFadeIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Page Header Styling */
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .page-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            line-height: 1.25;
+        }
+
+        .page-subtitle {
+            margin-top: 6px;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            max-width: 640px;
+        }
+
+        /* Bottom Quick Page Navigation Bar */
+        .page-footer-nav {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .page-indicator {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .page-nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ==========================================================================
+       5. SHARED BUTTONS & CARDS
+       ========================================================================== */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 11px 20px;
+            border-radius: var(--radius-md);
+            background: var(--accent);
+            color: #FFFFFF;
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+            transition: all var(--transition);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .count-pill {
+            padding: 2px 9px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.22);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        /* ==========================================================================
+       6. PAGE 1: PROFIL KANDIDAT (#profil)
+       ========================================================================== */
+        .profile-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .profile-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .campaign-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            color: var(--accent);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .profile-identity {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            margin-bottom: 22px;
+        }
+
+        .candidate-photo-wrap {
+            width: 108px;
+            height: 132px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: var(--accent-soft);
+            border: 2px solid var(--accent-border);
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .candidate-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .candidate-name {
+            font-size: 2.15rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            color: var(--text-primary);
+        }
+
+        .candidate-role {
+            margin-top: 4px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .candidate-tagline {
+            font-size: 1.08rem;
+            line-height: 1.65;
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+            max-width: 720px;
+        }
+
+        /* 3 Focus Summary Cards */
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+
+        .focus-card {
+            padding: 18px;
+            border-radius: var(--radius-md);
+            background: var(--bg-page);
+            border: 1px solid var(--border-color);
+            transition: border-color var(--transition);
+        }
+
+        .focus-card:hover {
+            border-color: var(--accent-border);
+        }
+
+        .focus-card-head {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 6px;
+        }
+
+        .focus-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: var(--radius-sm);
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .focus-icon svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .focus-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .focus-desc {
+            font-size: 0.81rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .profile-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* ==========================================================================
+       7. PAGE 2: VISI & MISI (#visi-misi)
+       ========================================================================== */
+        .visi-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent);
+            border-radius: var(--radius-lg);
+            padding: 28px 30px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .visi-badge {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .visi-content {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.65;
+        }
+
+        .misi-section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .misi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .misi-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+        }
+
+        .misi-card:hover {
+            border-color: var(--accent-border);
+            transform: translateY(-2px);
+        }
+
+        .misi-number {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            color: var(--accent);
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .misi-text {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+       8. PAGE 3: PROGRAM KERJA (#program-kerja)
+       ========================================================================== */
+        .proker-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-chip {
+            padding: 8px 15px;
+            border-radius: var(--radius-full);
+            font-size: 0.82rem;
+            font-weight: 600;
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            transition: all var(--transition);
+        }
+
+        .filter-chip:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .filter-chip.active {
+            background: var(--accent);
+            color: #FFFFFF;
+            border-color: var(--accent);
+        }
+
+        .proker-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .proker-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+        }
+
+        .proker-card:hover {
+            border-color: var(--accent-border);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .proker-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .proker-category {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 11px;
+            border-radius: var(--radius-full);
+            font-size: 0.74rem;
+            font-weight: 700;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--accent-border);
+        }
+
+        .proker-code {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .proker-title {
+            font-size: 1.06rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
+
+        .proker-desc {
+            font-size: 0.89rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .proker-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .proker-tag {
+            font-size: 0.73rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: var(--bg-page);
+            border: 1px solid var(--border-color);
+            padding: 3px 9px;
+            border-radius: var(--radius-sm);
+        }
+
+        /* ==========================================================================
+       9. PAGE 4: ASPIRASI & DUKUNGAN (#aspirasi)
+       ========================================================================== */
+        .support-banner {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px 28px;
+            margin-bottom: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .support-banner-info h3 {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .support-banner-info p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .support-banner-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .support-stat-box {
+            text-align: right;
+            padding-right: 14px;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .support-stat-num {
+            font-family: var(--font-mono);
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1.1;
+        }
+
+        .support-stat-label {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        .aspirasi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .panel-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .panel-subtitle {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 13px;
+            border-radius: var(--radius-md);
+            background: var(--bg-page);
+            border: 1px solid var(--border-color);
+            font-size: 0.88rem;
+            color: var(--text-primary);
+            transition: border-color var(--transition), background-color var(--transition);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: var(--bg-surface);
+        }
+
+        textarea.form-input {
+            resize: vertical;
+            min-height: 98px;
+        }
+
+        .aspirasi-list-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .aspirasi-badge {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: var(--radius-full);
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--accent-border);
+        }
+
+        .aspirasi-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            max-height: 360px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .aspirasi-card {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            background: var(--bg-page);
+            border: 1px solid var(--border-color);
+        }
+
+        .aspirasi-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .aspirasi-author {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .aspirasi-time {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .aspirasi-body {
+            font-size: 0.87rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        .aspirasi-empty {
+            padding: 32px 20px;
+            border-radius: var(--radius-md);
+            background: var(--bg-page);
+            border: 1px dashed var(--border-strong);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.87rem;
+            line-height: 1.6;
+        }
+
+        .aspirasi-empty-icon {
+            width: 38px;
+            height: 38px;
+            margin: 0 auto 10px;
+            border-radius: var(--radius-full);
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ==========================================================================
+       10. FOOTER & TOAST NOTIFICATION
+       ========================================================================== */
+        .site-footer {
+            padding: 18px 32px 26px;
+            max-width: 920px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--accent-border);
+            border-left: 4px solid var(--accent);
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 120;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: all 0.25s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+       11. RESPONSIVE DESIGN (MOBILE & TABLET)
+       ========================================================================== */
+        @media (max-width: 900px) {
+            .mobile-header {
+                display: flex;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-wrapper {
+                margin-left: 0;
+            }
+
+            .page-container {
+                padding: 24px 18px 24px;
+            }
+
+            .site-footer {
+                padding: 16px 18px 24px;
+            }
+
+            .profile-card {
+                padding: 24px 20px;
+            }
+
+            .candidate-name {
+                font-size: 1.65rem;
+            }
+
+            .focus-grid,
+            .misi-grid,
+            .proker-grid,
+            .aspirasi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .profile-identity {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+            }
+
+            .profile-actions .btn-primary,
+            .profile-actions .btn-secondary {
+                width: 100%;
+            }
+
+            .page-footer-nav {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .page-nav-buttons {
+                width: 100%;
+            }
+
+            .page-nav-buttons .btn-primary,
+            .page-nav-buttons .btn-secondary {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Subtle Ambient Circle Behind Sidebar Edge -->
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- Mobile Top Bar -->
+    <header class="mobile-header">
+        <div class="mobile-brand">
+            <div class="mobile-brand-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+            </div>
+            <div>
+                <div id="mobile-org-title" style="font-size: 0.85rem; font-weight: 700; line-height: 1.2;">IT Club SMKN
+                    1 Garut</div>
+                <div id="mobile-badge-text"
+                    style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent); font-weight: 700;">
+                    Kandidat No. Urut 02</div>
+            </div>
+        </div>
+
+        <button type="button" id="mobile-menu-toggle" class="mobile-hamburger" aria-label="Buka Menu Navigasi"
+            aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+    </header>
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- ==================== FIXED BLUR LEFT SIDEBAR ==================== -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi Utama">
+        <div class="sidebar-top">
+            <!-- Brand Logo & Candidate Badge -->
+            <div class="sidebar-brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                </div>
+                <div class="brand-info">
+                    <span id="sidebar-org-title" class="brand-title">IT Club SMKN 1 Garut</span>
+                    <span id="sidebar-badge-text" class="brand-badge">Kandidat No. Urut 02</span>
+                </div>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <!-- Navigation Menu with Icons -->
+            <div>
+                <div class="nav-group-label">Halaman Kampanye</div>
+                <nav class="sidebar-nav">
+                    <a href="#profil" class="nav-item active" data-route="profil">
+                        <span class="nav-item-left">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span>Profil Kandidat</span>
+                        </span>
+                        <span class="nav-step">01</span>
+                    </a>
+
+                    <a href="#visi-misi" class="nav-item" data-route="visi-misi">
+                        <span class="nav-item-left">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="12" r="6"></circle>
+                                <circle cx="12" cy="12" r="2"></circle>
+                            </svg>
+                            <span>Visi &amp; Misi</span>
+                        </span>
+                        <span class="nav-step">02</span>
+                    </a>
+
+                    <a href="#program-kerja" class="nav-item" data-route="program-kerja">
+                        <span class="nav-item-left">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                            <span>Program Kerja</span>
+                        </span>
+                        <span class="nav-step">03</span>
+                    </a>
+
+                    <a href="#aspirasi" class="nav-item" data-route="aspirasi">
+                        <span class="nav-item-left">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            <span>Aspirasi &amp; Dukungan</span>
+                        </span>
+                        <span class="nav-step">04</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Bottom Sidebar Utility: Theme Toggle Only (Read-Only Candidate Data) -->
+        <div class="sidebar-bottom">
+            <button type="button" id="theme-toggle" class="utility-btn">
+                <span class="utility-btn-left">
+                    <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="icon-sun" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <span id="theme-label">Mode Gelap</span>
+                </span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== MAIN SPA VIEW CONTAINER ==================== -->
+    <div class="main-wrapper">
+        <main class="page-container">
+
+            <!-- ====================================================================
+           HALAMAN 1: PROFIL KANDIDAT (#profil)
+           ==================================================================== -->
+            <section id="page-profil" class="page-view active" aria-labelledby="heading-profil">
+                <div>
+                    <div class="page-header">
+                        <div class="page-kicker">Halaman 01 / 04 • Profil</div>
+                        <h2 id="heading-profil" class="page-title">Profil Calon Ketua</h2>
+                    </div>
+
+                    <div class="profile-card">
+                        <div class="profile-top-bar">
+                            <div class="campaign-pill">
+                                <span class="live-dot"></span>
+                                <span id="hero-campaign-pill">CALON KETUA IT CLUB SMKN 1 GARUT • NO. URUT 02</span>
+                            </div>
+                        </div>
+
+                        <div class="profile-identity">
+                            <div class="candidate-photo-wrap">
+                                <!-- Ganti src="foto-arya.jpg" dengan nama file foto kamu (contoh: foto.jpg) -->
+                                <img id="candidate-photo" src="Arya.jpeg" alt="Foto Arya Pamukluhur Prabawa"
+                                    class="candidate-photo"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/216x264/EFF6FF/2563EB?text=Foto+Kandidat';" />
+                            </div>
+                            <div>
+                                <h1 id="candidate-name-display" class="candidate-name">Arya Pamukluhur Prabawa</h1>
+                                <p id="candidate-role-display" class="candidate-role">Kandidat Ketua Ekstrakurikuler •
+                                    IT Club SMKN 1 Garut</p>
+                            </div>
+                        </div>
+
+                        <p id="candidate-tagline-display" class="candidate-tagline">
+                            "Membangun IT Club yang Aktif Berkarya, Solid, dan Siap Berprestasi di Kompetisi Teknologi."
+                        </p>
+
+                        <!-- 3 Kartu Ringkasan Fokus Utama -->
+                        <div class="focus-grid">
+                            <div class="focus-card">
+                                <div class="focus-card-head">
+                                    <div class="focus-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                                        </svg>
+                                    </div>
+                                    <div class="focus-title">Praktik Rutin</div>
+                                </div>
+                                <p class="focus-desc">Latihan mingguan berbasis praktik langsung di bidang coding,
+                                    jaringan, dan perangkat keras/IoT.</p>
+                            </div>
+
+                            <div class="focus-card">
+                                <div class="focus-card-head">
+                                    <div class="focus-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                                            <path d="M4 22h16"></path>
+                                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22">
+                                            </path>
+                                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="focus-title">Siap Lomba</div>
+                                </div>
+                                <p class="focus-desc">Pembinaan dan pendampingan tim untuk mengikuti LKS, hackathon, dan
+                                    berbagai kompetisi IT.</p>
+                            </div>
+
+                            <div class="focus-card">
+                                <div class="focus-card-head">
+                                    <div class="focus-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="9" cy="7" r="4"></circle>
+                                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="focus-title">Kolaborasi Tim</div>
+                                </div>
+                                <p class="focus-desc">Membangun kerja sama lintas kelas dan jurusan untuk menciptakan
+                                    karya digital nyata.</p>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Aksi Cepat -->
+                        <div class="profile-actions">
+                            <button type="button" id="hero-support-btn" class="btn-primary">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path
+                                        d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3">
+                                    </path>
+                                </svg>
+                                <span id="hero-support-label">Dukung No. 02</span>
+                                <span id="hero-support-count" class="count-pill">0</span>
+                            </button>
+
+                            <button type="button" class="btn-secondary" data-go="visi-misi">
+                                <span>Lihat Visi &amp; Misi &rarr;</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-footer-nav">
+                    <span class="page-indicator">Halaman 1 dari 4 — Profil Kandidat</span>
+                    <div class="page-nav-buttons">
+                        <button type="button" class="btn-primary" data-go="visi-misi">Lanjut ke Visi &amp; Misi
+                            &rarr;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====================================================================
+           HALAMAN 2: VISI & MISI (#visi-misi)
+           ==================================================================== -->
+            <section id="page-visi-misi" class="page-view" aria-labelledby="heading-visimisi">
+                <div>
+                    <div class="page-header">
+                        <div class="page-kicker">Halaman 02 / 04 • Visi &amp; Misi</div>
+                        <h2 id="heading-visimisi" class="page-title">Visi &amp; Misi Kepengurusan</h2>
+                        <p class="page-subtitle">Arah gerak dan langkah strategis untuk memajukan IT Club SMKN 1 Garut.
+                        </p>
+                    </div>
+
+                    <div class="visi-card">
+                        <div class="visi-badge">Visi Utama</div>
+                        <p id="visi-display" class="visi-content">
+                            Menjadikan IT Club SMKN 1 Garut sebagai wadah pengembangan talenta teknologi yang aktif,
+                            kolaboratif, inovatif, dan berdaya saing di berbagai kompetisi IT.
+                        </p>
+                    </div>
+
+                    <div class="misi-section-title">Misi Strategis</div>
+                    <div id="misi-grid" class="misi-grid">
+                        <!-- Rendered dynamically via Vanilla JS -->
+                    </div>
+                </div>
+
+                <div class="page-footer-nav">
+                    <span class="page-indicator">Halaman 2 dari 4 — Visi &amp; Misi</span>
+                    <div class="page-nav-buttons">
+                        <button type="button" class="btn-secondary" data-go="profil">&larr; Profil Kandidat</button>
+                        <button type="button" class="btn-primary" data-go="program-kerja">Lihat Program Kerja
+                            &rarr;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====================================================================
+           HALAMAN 3: PROGRAM KERJA (#program-kerja)
+           ==================================================================== -->
+            <section id="page-program-kerja" class="page-view" aria-labelledby="heading-proker">
+                <div>
+                    <div class="proker-top-bar">
+                        <div class="page-header" style="margin-bottom: 0;">
+                            <div class="page-kicker">Halaman 03 / 04 • Program Kerja</div>
+                            <h2 id="heading-proker" class="page-title">Program Kerja Unggulan</h2>
+                            <p class="page-subtitle">Rencana aksi nyata yang fokus pada kompetisi IT, praktik rutin, dan
+                                karya anggota.</p>
+                        </div>
+
+                        <!-- Filter Kategori -->
+                        <div class="filter-group" role="tablist" aria-label="Filter Kategori Program Kerja">
+                            <button type="button" class="filter-chip active" data-filter="Semua">Semua</button>
+                            <button type="button" class="filter-chip" data-filter="Kompetisi">Kompetisi</button>
+                            <button type="button" class="filter-chip" data-filter="Praktik & Skill">Praktik &amp;
+                                Skill</button>
+                            <button type="button" class="filter-chip" data-filter="Karya">Karya</button>
+                        </div>
+                    </div>
+
+                    <div id="proker-grid" class="proker-grid">
+                        <!-- Rendered dynamically via Vanilla JS -->
+                    </div>
+                </div>
+
+                <div class="page-footer-nav">
+                    <span class="page-indicator">Halaman 3 dari 4 — Program Kerja</span>
+                    <div class="page-nav-buttons">
+                        <button type="button" class="btn-secondary" data-go="visi-misi">&larr; Visi &amp; Misi</button>
+                        <button type="button" class="btn-primary" data-go="aspirasi">Beri Aspirasi &amp; Dukungan
+                            &rarr;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====================================================================
+           HALAMAN 4: ASPIRASI & DUKUNGAN (#aspirasi)
+           ==================================================================== -->
+            <section id="page-aspirasi" class="page-view" aria-labelledby="heading-aspirasi">
+                <div>
+                    <div class="page-header">
+                        <div class="page-kicker">Halaman 04 / 04 • Aspirasi &amp; Dukungan</div>
+                        <h2 id="heading-aspirasi" class="page-title">Aspirasi &amp; Dukungan Anggota</h2>
+                        <p class="page-subtitle">Berikan dukunganmu dan sampaikan ide atau harapan untuk IT Club SMKN 1
+                            Garut.</p>
+                    </div>
+
+                    <!-- Kartu Dukungan Langsung -->
+                    <div class="support-banner">
+                        <div class="support-banner-info">
+                            <h3 id="support-banner-title">Arya Pamukluhur Prabawa — No. Urut 02</h3>
+                            <p>Klik tombol di samping untuk memberikan dukunganmu pada pemilihan Ketua IT Club SMKN 1
+                                Garut.</p>
+                        </div>
+
+                        <div class="support-banner-actions">
+                            <div class="support-stat-box">
+                                <div id="page4-support-count" class="support-stat-num">0</div>
+                                <div class="support-stat-label">Total Dukungan</div>
+                            </div>
+
+                            <button type="button" id="page4-support-btn" class="btn-primary">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path
+                                        d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3">
+                                    </path>
+                                </svg>
+                                <span>Berikan Dukungan</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Grid Form & Daftar Aspirasi -->
+                    <div class="aspirasi-grid">
+                        <!-- Form Input Aspirasi -->
+                        <div class="panel-card">
+                            <h3 class="panel-title">Kirim Aspirasi / Ide</h3>
+                            <p class="panel-subtitle">Pesanmu akan langsung tampil pada daftar di samping.</p>
+
+                            <form id="aspirasi-form">
+                                <div class="form-group">
+                                    <label for="input-nama" class="form-label">Nama &amp; Kelas</label>
+                                    <input type="text" id="input-nama" class="form-input"
+                                        placeholder="Contoh: Dimas Saputra - XI RPL 2" maxlength="55" />
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="input-pesan" class="form-label">Pesan / Saran <span
+                                            style="color: #DC2626;">*</span></label>
+                                    <textarea id="input-pesan" class="form-input"
+                                        placeholder="Tulis usulan lomba, materi praktik, atau harapanmu untuk IT Club..."
+                                        maxlength="300" required></textarea>
+                                </div>
+
+                                <button type="submit" class="btn-primary" style="width: 100%;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                    </svg>
+                                    <span>Kirim Aspirasi</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Daftar Aspirasi Siswa SMKN 1 Garut -->
+                        <div class="panel-card">
+                            <div class="aspirasi-list-top">
+                                <div>
+                                    <h3 class="panel-title">Suara Siswa SMKN 1 Garut</h3>
+                                    <p class="panel-subtitle" style="margin-bottom: 0;">Masukan dan harapan anggota IT
+                                        Club</p>
+                                </div>
+                                <span id="aspirasi-total-pill" class="aspirasi-badge">0 Aspirasi</span>
+                            </div>
+
+                            <div id="aspirasi-feed" class="aspirasi-feed">
+                                <!-- Rendered dynamically via Vanilla JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-footer-nav">
+                    <span class="page-indicator">Halaman 4 dari 4 — Aspirasi &amp; Dukungan</span>
+                    <div class="page-nav-buttons">
+                        <button type="button" class="btn-secondary" data-go="program-kerja">&larr; Program
+                            Kerja</button>
+                        <button type="button" class="btn-secondary" data-go="profil">Kembali ke Profil Kandidat</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Minimal Footer -->
+        <footer class="site-footer">
+            <span id="footer-text">© 2026 Kampanye Ketua IT Club SMKN 1 Garut • Arya Pamukluhur Prabawa (No. Urut
+                02)</span>
+        </footer>
+    </div>
+
+    <!-- Toast Feedback -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- ==================== 100% VANILLA JAVASCRIPT ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // -----------------------------------------------------------------------
+            // 1. PERMANENT CAMPAIGN DATA (READ-ONLY)
+            // -----------------------------------------------------------------------
+            const CANDIDATE_DATA = {
+                number: '02',
+                orgName: 'IT Club SMKN 1 Garut',
+                name: 'Arya Pamukluhur Prabawa',
+                tagline: 'Membangun IT Club yang Aktif Berkarya, Solid, dan Siap Berprestasi di Kompetisi Teknologi.',
+                visi: 'Menjadikan IT Club SMKN 1 Garut sebagai wadah pengembangan talenta teknologi yang aktif, kolaboratif, inovatif, dan berdaya saing di berbagai kompetisi IT.',
+                misi: [
+                    'Menyelenggarakan pelatihan praktik rutin berbasis proyek di bidang pemrograman, jaringan, dan teknologi terapan.',
+                    'Membentuk tim persiapan lomba dan pendampingan intensif untuk menghadapi LKS, hackathon, dan kompetisi IT tingkat regional maupun nasional.',
+                    'Membangun budaya belajar kolaboratif antaranggota lintas angkatan dan konsentrasi keahlian.',
+                    'Menghasilkan karya dan solusi digital nyata yang bermanfaat bagi lingkungan SMKN 1 Garut.'
+                ]
+            };
+
+            const PROGRAM_KERJA = [
+                {
+                    id: 'competition-squad',
+                    category: 'Kompetisi',
+                    code: 'PROKER #01',
+                    title: 'IT Competition Squad & Pendampingan Lomba',
+                    description: 'Pembentukan tim khusus dan latihan intensif menghadapi LKS, Hackathon, Olimpiade Informatika, Web/App Development, serta lomba jaringan.',
+                    tags: ['LKS & Olimpiade', 'Hackathon & Web/App', 'Lomba Jaringan']
+                },
+                {
+                    id: 'weekly-lab',
+                    category: 'Praktik & Skill',
+                    code: 'PROKER #02',
+                    title: 'Weekly Hands-On Lab',
+                    description: 'Sesi praktik mingguan langsung ngoding, konfigurasi jaringan, dan eksplorasi hardware/IoT bersama mentor sebaya.',
+                    tags: ['Praktik Mingguan', 'Coding & Jaringan', 'Hardware & IoT']
+                },
+                {
+                    id: 'mini-hackathon',
+                    category: 'Kompetisi',
+                    code: 'PROKER #03',
+                    title: 'Internal Mini-Hackathon',
+                    description: 'Simulasi kompetisi internal dan pemecahan studi kasus dalam tim untuk melatih problem solving dan mental juara.',
+                    tags: ['Simulasi Lomba', 'Studi Kasus Tim', 'Problem Solving']
+                },
+                {
+                    id: 'project-showcase',
+                    category: 'Karya',
+                    code: 'PROKER #04',
+                    title: 'Project Showcase & Karya Sekolah',
+                    description: 'Pembuatan proyek digital sekolah dan pameran karya anggota setiap semester sebagai portofolio nyata.',
+                    tags: ['Proyek Digital Sekolah', 'Pameran Karya', 'Portofolio Anggota']
+                }
+            ];
+
+            const DEFAULT_ASPIRASI = [
+                {
+                    id: 'asp-1',
+                    author: 'Raka Pratama - XI TKJ 1',
+                    message: 'Program IT Competition Squad mantap banget! Semoga latihan jaringan dan simulasi LKS bisa rutin tiap minggu.',
+                    time: 'Hari ini'
+                },
+                {
+                    id: 'asp-2',
+                    author: 'Nabila Azzahra - X PPLG 2',
+                    message: 'Sangat mendukung Weekly Hands-On Lab biar anggota kelas X yang baru belajar ngoding bisa langsung praktik bareng.',
+                    time: 'Kemarin'
+                },
+                {
+                    id: 'asp-3',
+                    author: 'Fauzan Ramadhan - XI RPL 1',
+                    message: 'Internal Mini-Hackathon dan Project Showcase bakal bikin anggota punya portofolio nyata. Semangat No. Urut 02!',
+                    time: '2 hari lalu'
+                }
+            ];
+
+            const STORAGE_KEYS = {
+                SUPPORT: 'smkn1garut_itclub_arya02_support_v2',
+                ASPIRASI: 'smkn1garut_itclub_arya02_aspirasi_v2',
+                THEME: 'smkn1garut_itclub_arya02_theme'
+            };
+
+            const VALID_ROUTES = ['profil', 'visi-misi', 'program-kerja', 'aspirasi'];
+
+            // -----------------------------------------------------------------------
+            // 2. STORAGE & UTILITY HELPERS
+            // -----------------------------------------------------------------------
+            function loadStorage(key, fallback) {
+                try {
+                    const item = localStorage.getItem(key);
+                    return item ? JSON.parse(item) : JSON.parse(JSON.stringify(fallback));
+                } catch (err) {
+                    return JSON.parse(JSON.stringify(fallback));
+                }
+            }
+
+            function saveStorage(key, value) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(value));
+                } catch (err) {
+                    // Ignore storage errors
+                }
+            }
+
+            const candidate = CANDIDATE_DATA;
+            let supportCount = loadStorage(STORAGE_KEYS.SUPPORT, 0);
+            let aspirasiList = loadStorage(STORAGE_KEYS.ASPIRASI, []);
+            let activeFilter = 'Semua';
+
+            function escapeHTML(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            let toastTimeout = null;
+            function showToast(message) {
+                const toastEl = document.getElementById('toast');
+                if (!toastEl) return;
+                toastEl.textContent = message;
+                toastEl.classList.add('show');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toastEl.classList.remove('show');
+                }, 2600);
+            }
+
+            // -----------------------------------------------------------------------
+            // 3. SINGLE-PAGE APPLICATION (SPA) HASH VIEW ROUTER
+            // -----------------------------------------------------------------------
+            function navigateTo(route, updateHash) {
+                const targetRoute = VALID_ROUTES.includes(route) ? route : 'profil';
+
+                // Switch visible page view
+                document.querySelectorAll('.page-view').forEach((view) => {
+                    if (view.id === `page-${targetRoute}`) {
+                        view.classList.add('active');
+                    } else {
+                        view.classList.remove('active');
+                    }
+                });
+
+                // Update active state on sidebar navigation items
+                document.querySelectorAll('.nav-item').forEach((link) => {
+                    if (link.getAttribute('data-route') === targetRoute) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+
+                // Sync URL hash without page jump
+                if (updateHash) {
+                    if (history.pushState) {
+                        history.pushState(null, '', `#${targetRoute}`);
+                    } else {
+                        window.location.hash = targetRoute;
+                    }
+                }
+
+                // Close mobile drawer if open and scroll cleanly to top
+                closeMobileDrawer();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function getRouteFromHash() {
+                const hash = window.location.hash.replace(/^#/, '').trim();
+                return VALID_ROUTES.includes(hash) ? hash : 'profil';
+            }
+
+            // -----------------------------------------------------------------------
+            // 4. RENDER UI COMPONENTS
+            // -----------------------------------------------------------------------
+            function setText(id, text) {
+                const el = document.getElementById(id);
+                if (el) el.textContent = text;
+            }
+
+            function renderCandidateData() {
+                const num = candidate.number || '02';
+                const org = candidate.orgName || 'IT Club SMKN 1 Garut';
+                const name = candidate.name || 'Arya Pamukluhur Prabawa';
+
+                document.title = `${name} • No. Urut ${num} | ${org}`;
+
+                // Sidebar & Mobile Header
+                setText('sidebar-org-title', org);
+                setText('sidebar-badge-text', `Kandidat No. Urut ${num}`);
+                setText('mobile-org-title', org);
+                setText('mobile-badge-text', `Kandidat No. Urut ${num}`);
+
+                // Page 1: Profil Kandidat
+                setText('hero-campaign-pill', `CALON KETUA ${org.toUpperCase()} • NO. URUT ${num}`);
+                setText('candidate-name-display', name);
+                setText('candidate-role-display', `Kandidat Ketua Ekstrakurikuler • ${org}`);
+                setText('candidate-tagline-display', `"${candidate.tagline.replace(/^"|"$/g, '')}"`);
+                setText('hero-support-label', `Dukung No. ${num}`);
+                setText('hero-support-count', supportCount);
+
+                // Page 2: Visi & Misi
+                setText('visi-display', candidate.visi);
+                const misiGrid = document.getElementById('misi-grid');
+                if (misiGrid) {
+                    misiGrid.innerHTML = candidate.misi.map((misiItem, idx) => `
+            <div class="misi-card">
+              <div class="misi-number">0${idx + 1}</div>
+              <p class="misi-text">${escapeHTML(misiItem)}</p>
+            </div>
+          `).join('');
+                }
+
+                // Page 4: Support Banner & Footer
+                setText('support-banner-title', `${name} — No. Urut ${num}`);
+                setText('page4-support-count', supportCount);
+                setText('footer-text', `© 2026 Kampanye Ketua ${org} • ${name} (No. Urut ${num})`);
+            }
+
+            function renderProgramKerja() {
+                const grid = document.getElementById('proker-grid');
+                if (!grid) return;
+
+                const filtered = activeFilter === 'Semua'
+                    ? PROGRAM_KERJA
+                    : PROGRAM_KERJA.filter((item) => item.category === activeFilter);
+
+                grid.innerHTML = filtered.map((item) => `
+          <article class="proker-card">
+            <div>
+              <div class="proker-card-head">
+                <span class="proker-category">${escapeHTML(item.category)}</span>
+                <span class="proker-code">${escapeHTML(item.code)}</span>
+              </div>
+              <h3 class="proker-title">${escapeHTML(item.title)}</h3>
+              <p class="proker-desc">${escapeHTML(item.description)}</p>
+            </div>
+            <div class="proker-tags">
+              ${item.tags.map((tag) => `<span class="proker-tag">${escapeHTML(tag)}</span>`).join('')}
+            </div>
+          </article>
+        `).join('');
+            }
+
+            function renderAspirasi() {
+                const feed = document.getElementById('aspirasi-feed');
+                const pill = document.getElementById('aspirasi-total-pill');
+                if (!feed || !pill) return;
+
+                pill.textContent = `${aspirasiList.length} Aspirasi`;
+
+                if (aspirasiList.length === 0) {
+                    feed.innerHTML = `
+            <div class="aspirasi-empty">
+              <div class="aspirasi-empty-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </div>
+              <p>Belum ada aspirasi yang masuk. Jadilah yang pertama menyampaikan ide atau harapanmu untuk IT Club SMKN 1 Garut!</p>
+            </div>
+          `;
+                    return;
+                }
+
+                feed.innerHTML = aspirasiList.map((item) => `
+          <div class="aspirasi-card">
+            <div class="aspirasi-card-head">
+              <span class="aspirasi-author">${escapeHTML(item.author)}</span>
+              <span class="aspirasi-time">${escapeHTML(item.time)}</span>
+            </div>
+            <p class="aspirasi-body">${escapeHTML(item.message)}</p>
+          </div>
+        `).join('');
+            }
+
+            function incrementSupport() {
+                supportCount += 1;
+                saveStorage(STORAGE_KEYS.SUPPORT, supportCount);
+                document.getElementById('hero-support-count').textContent = supportCount;
+                document.getElementById('page4-support-count').textContent = supportCount;
+                showToast(`Terima kasih! Dukungan untuk ${candidate.name} (No. ${candidate.number}) bertambah.`);
+            }
+
+            // -----------------------------------------------------------------------
+            // 5. THEME TOGGLE & MOBILE DRAWER
+            // -----------------------------------------------------------------------
+            function applyTheme(theme) {
+                const isDark = theme === 'dark';
+                document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+                document.getElementById('icon-moon').style.display = isDark ? 'none' : 'block';
+                document.getElementById('icon-sun').style.display = isDark ? 'block' : 'none';
+                document.getElementById('theme-label').textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+            }
+
+            function openMobileDrawer() {
+                document.getElementById('sidebar')?.classList.add('open');
+                document.getElementById('sidebar-backdrop')?.classList.add('open');
+                document.getElementById('mobile-menu-toggle')?.setAttribute('aria-expanded', 'true');
+            }
+
+            function closeMobileDrawer() {
+                document.getElementById('sidebar')?.classList.remove('open');
+                document.getElementById('sidebar-backdrop')?.classList.remove('open');
+                document.getElementById('mobile-menu-toggle')?.setAttribute('aria-expanded', 'false');
+            }
+
+            // -----------------------------------------------------------------------
+            // 6. INITIALIZE APP & EVENT BINDINGS
+            // -----------------------------------------------------------------------
+            document.addEventListener('DOMContentLoaded', () => {
+                // Apply saved theme
+                const savedTheme = loadStorage(STORAGE_KEYS.THEME, 'light');
+                applyTheme(savedTheme);
+
+                // Initial render of all views
+                renderCandidateData();
+                renderProgramKerja();
+                renderAspirasi();
+
+                // Activate initial route from URL hash (defaults to #profil)
+                navigateTo(getRouteFromHash(), false);
+
+                // Listen for browser back/forward hash changes
+                window.addEventListener('hashchange', () => {
+                    navigateTo(getRouteFromHash(), false);
+                });
+
+                // Sidebar navigation links
+                document.querySelectorAll('.nav-item').forEach((link) => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const route = link.getAttribute('data-route');
+                        navigateTo(route, true);
+                    });
+                });
+
+                // In-page quick navigation buttons (data-go)
+                document.querySelectorAll('[data-go]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const target = btn.getAttribute('data-go');
+                        navigateTo(target, true);
+                    });
+                });
+
+                // Mobile hamburger drawer controls
+                document.getElementById('mobile-menu-toggle')?.addEventListener('click', () => {
+                    const isOpen = document.getElementById('sidebar')?.classList.contains('open');
+                    if (isOpen) {
+                        closeMobileDrawer();
+                    } else {
+                        openMobileDrawer();
+                    }
+                });
+                document.getElementById('sidebar-backdrop')?.addEventListener('click', closeMobileDrawer);
+
+                // Theme toggle button
+                document.getElementById('theme-toggle')?.addEventListener('click', () => {
+                    const current = document.documentElement.getAttribute('data-theme');
+                    const next = current === 'dark' ? 'light' : 'dark';
+                    applyTheme(next);
+                    saveStorage(STORAGE_KEYS.THEME, next);
+                });
+
+                // Support buttons (Page 1 & Page 4)
+                document.getElementById('hero-support-btn')?.addEventListener('click', incrementSupport);
+                document.getElementById('page4-support-btn')?.addEventListener('click', incrementSupport);
+
+                // Program Kerja category filter buttons
+                document.querySelectorAll('.filter-chip').forEach((chip) => {
+                    chip.addEventListener('click', () => {
+                        activeFilter = chip.getAttribute('data-filter') || 'Semua';
+                        document.querySelectorAll('.filter-chip').forEach((c) => c.classList.remove('active'));
+                        chip.classList.add('active');
+                        renderProgramKerja();
+                    });
+                });
+
+                // Aspirasi form submission
+                document.getElementById('aspirasi-form')?.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const namaEl = document.getElementById('input-nama');
+                    const pesanEl = document.getElementById('input-pesan');
+                    const pesanVal = pesanEl.value.trim();
+                    if (!pesanVal) return;
+
+                    aspirasiList.unshift({
+                        id: 'asp-' + Date.now(),
+                        author: namaEl.value.trim() || 'Anonim - Siswa SMKN 1 Garut',
+                        message: pesanVal,
+                        time: 'Baru saja'
+                    });
+
+                    saveStorage(STORAGE_KEYS.ASPIRASI, aspirasiList);
+                    renderAspirasi();
+                    e.target.reset();
+                    showToast('Aspirasi berhasil ditambahkan ke daftar!');
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>
